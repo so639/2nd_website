@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Personal Website</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 3-dot Menu Button -->
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- Slide-out Menu -->
+  <nav id="menu" class="hidden-menu">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">My Skills</a></li>
+      <li><a href="#projects">My Projects</a></li>
+      <li><a href="#contact">Contact Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header Section -->
+  <header>
+      <!-- Search Button and Input -->
+<div class="search-area">
+  <button id="search-btn">&#128269;</button>
+  <input type="text" id="search-input" placeholder="Search..." />
+  <ul id="search-results">
+   
+</div>
+
+
+    <div class="header-container">
+        
+        
+      <div class="header-text">
+        <h1>Hi, I'm [Your Name]</h1>
+        <p>A Colorful Personal Website</p>
+
+        <!-- Colorful Buttons Under Header Text -->
+        <div class="header-buttons">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</div>
+      </div>
+
+      <!-- Profile Photo -->
+      <div class="header-photo hidden" id="Facebook">
+        <img src="Facebook/image.jpg" alt="My Photo" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <!-- Animate wrapper for main -->
+
+
+  <main class="main-wrapper hidden">
+    <section id="about" class="intro hidden">
+      <h2>About Me</h2>
+      <p>Hello! I'm a creative individual passionate about design and technology. I love building fun and dynamic websites!</p>
+    </section>
+
+    <section id="skills" class="skills hidden">
+      <h2>My Skills</h2>
+      <ul>
+        <li>Web Design</li>
+        <li>JavaScript</li>
+        <li>CSS Animations</li>
+        <li>Responsive Design</li>
+      </ul>
+    </section>
+    
+    <!-- Ring section -->
+    <div class="skills-container">
+  <div class="ring-wrapper">
+    <div class="ring" data-percent="90"><span data-value="90">0%</span></div>
+    <p class="skill-label">Web Design</p>
+  </div>
+  <div class="ring-wrapper">
+    <div class="ring" data-percent="75"><span data-value="75">0%</span></div>
+    <p class="skill-label">App Development</p>
+  </div>
+  <div class="ring-wrapper">
+    <div class="ring" data-percent="60"><span data-value="60">0%</span></div>
+    <p class="skill-label">Game Development</p>
+  </div>
+</div>
+
+
+
+    <section id="projects" class="projects hidden">
+        
+      <h2>My Projects</h2>
+      <p>Here are a few of my favorite projects I've worked on recently:</p>
+      <ul>
+        <li>✨ Portfolio Website</li>
+        <li>📱 Responsive Landing Page</li>
+        <li>🎮 JavaScript Game</li>
+      </ul>
+    </section>
+    
+    <!-- social media-->
+    <div class="social-container">
+  <div class="social-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" class="social-logo">
+    <h3>Facebook</h3>
+    <a href="https://facebook.com" target="_blank" class="visit-btn">Visit</a>
+  </div>
+
+  <div class="social-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" class="social-logo">
+    <h3>Instagram</h3>
+    <a href="https://instagram.com" target="_blank" class="visit-btn">Visit</a>
+  </div>
+
+  <div class="social-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" class="social-logo">
+    <h3>YouTube</h3>
+    <a href="https://youtube.com" target="_blank" class="visit-btn">Visit</a>
+  </div>
+
+  <div class="social-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" class="social-logo">
+    <h3>LinkedIn</h3>
+    <a href="https://linkedin.com" target="_blank" class="visit-btn">Visit</a>
+  </div>
+
+  <div class="social-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="social-logo">
+    <h3>WhatsApp</h3>
+    <a href="https://web.whatsapp.com" target="_blank" class="visit-btn">Visit</a>
+  </div>
+
+  <div class="social-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" class="social-logo">
+    <h3>Twitter</h3>
+    <a href="https://twitter.com" target="_blank" class="visit-btn">Visit</a>
+  </div>
+</div>
+        
+      
+
+                
+    
+
+    <section id="contact" class="contact hidden">
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <img src="images/logo.png" alt="Logo" class="logo" />
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="Logo" />
+      <p>© 2025 Your Name</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p>Email: yourname@example.com</p>
+      <p>Phone: +880-1234-567890</p>
+      <p>Location: Dhaka, Bangladesh</p>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="footer-social">
+      <h3>Follow Me</h3>
+      <div class="social-icons">
+        <a href="#"><img src="icons/facebook.svg" alt="Facebook" /></a>
+        <a href="#"><img src="icons/twitter.svg" alt="Twitter" /></a>
+        <a href="#"><img src="icons/linkedin.svg" alt="LinkedIn" /></a>
+        <a href="#"><img src="icons/github.svg" alt="GitHub" /></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+
+
+</html>l>

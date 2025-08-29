@@ -1,0 +1,505 @@
+/* General Reset and Body */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom right, rgb(156, 237, 175), rgb(173, 240, 255));
+ 
+  overflow-x: hidden; /* OK for horizontal */
+  overflow-y: auto; /* Ensure vertical scroll */
+}
+
+/* Ring Section */
+.skills-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.ring {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(#ff6f91 0%, #fff 0%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.ring span {
+  position: absolute;
+  z-index: 2;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff3d6b;
+}
+
+.ring-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skill-label {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+/* Main Wrapper Animation */
+.main-wrapper {
+  background: linear-gradient(to right, #f6d365, #fda085);
+  border-top-left-radius: 70px;
+  border-top-right-radius: 70px;
+  margin-top: -30px;
+  padding-top: 3rem;
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s ease;
+}
+.main-wrapper.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ 3 Dot Menu ============ */
+.menu-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 999;
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 4px;
+  margin: 5px;
+  background: #ff6f61;
+  border-radius: 5px;
+}
+
+.hidden-menu {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+  transition: left 0.3s ease;
+  z-index: 998;
+  padding-top: 60px;
+}
+.hidden-menu ul {
+  list-style: none;
+  padding: 0;
+}
+.hidden-menu ul li {
+  padding: 1rem;
+  border-bottom: 1px solid #f0c27b;
+}
+.hidden-menu ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1.1rem;
+}
+.hidden-menu.show {
+  left: 0;
+}
+
+/* ============ Header ============ */
+header {
+  background: linear-gradient(to bottom right, rgb(156, 237, 175), rgb(173, 240, 255));
+  padding: 3rem 1rem;
+}
+/* Search area styling - top-left corner */
+
+
+/* Smaller and cleaner search button */
+/* Reverse the order of elements in .search-area */
+.search-area {
+  position: absolute;
+  top: 1rem;
+  left:85%;
+  z-index: 999;
+}
+
+/* Search button stays in normal flow */
+#search-btn {
+  background-color: #ff6f61;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s;
+  position: relative; /* relative so input can align to it */
+  z-index: 2;
+}
+
+/* Input appears on the left of the button, without shifting it */
+#search-input {
+  position: relative;
+  top: 50%;
+  left: -180px; /* Adjust based on your input width */
+  transform: translateY(-50%);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  display: none;
+  width: 160px;
+  background-color: white;
+  z-index: 1;
+}
+
+
+#search-results {
+  position: relative;
+  top: 110%; /* Slightly below the input */
+  left:-1 0;
+  right: 10rem; /* Align with the left of input */
+  width: 100%; /* Same width as .search-area */
+  background: white;
+  border-radius: 10px;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  display: none; /* You can toggle this with JS */
+  z-index: 10;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.header-text {
+  max-width: 70%;
+}
+
+.header-text h1 {
+  font-size: 3rem;
+  color: #ff6f61;
+}
+
+.header-text p {
+  font-size: 1.2rem;
+  margin: 0.5rem 0 1.5rem;
+  color: #444;
+}
+
+/* Header Buttons */
+.header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-start;
+}
+.header-buttons a {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: transform 0.2s;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  text-align: center;
+}
+.header-buttons a:hover {
+  transform: scale(1.05);
+}
+
+.header-photo img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ff9a9e;
+  transition: transform 0.5s ease;
+}
+.header-photo {
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+/* ============ Main Sections ============ */
+main {
+  padding: 2rem;
+}
+
+.intro, .skills, .projects, .contact, .social-section {
+  margin: 2rem 0;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s ease;
+}
+
+.intro.show,
+.skills.show,
+.projects.show,
+.contact.show,
+.social-section.show,
+.header-photo.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills ul, .projects ul {
+  list-style: none;
+  padding-left: 1rem;
+}
+.skills li,
+.projects li {
+  padding: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+/* Contact Form */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact input, .contact textarea {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.contact button {
+  padding: 0.8rem;
+  background-color: #ff6f61;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.contact button:hover {
+  background-color: #e65b50;
+}
+.logo {
+  width: 100px;
+  margin-top: 2rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Newsletter Form */
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.newsletter-form input {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+.newsletter-form button {
+  padding: 0.8rem;
+  background-color: #ff6f61;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.newsletter-form button:hover {
+  background-color: #e65b50;
+}
+
+/* Footer */
+.footer {
+  background: #333;
+  color: #fff;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-logo img {
+  width: 80px;
+  margin-bottom: 1rem;
+}
+.footer-logo p {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.footer-links h3,
+.footer-contact h3,
+.footer-social h3 {
+  margin-bottom: 1rem;
+  color: #ff6f61;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-links ul li {
+  margin-bottom: 0.5rem;
+}
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links ul li a:hover {
+  color: #ff6f61;
+}
+
+.footer-contact p {
+  margin: 0.4rem 0;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.social-icons a img {
+  width: 24px;
+  height: 24px;
+  filter: invert(1);
+  transition: transform 0.3s;
+}
+.social-icons a:hover img {
+  transform: scale(1.2);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-text {
+    max-width: 100%;
+  }
+
+  .header-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .header-photo {
+    margin-top: 0;
+    align-self: flex-start;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+/* Container for all social media boxes */
+.social-container {
+  display: grid; /* Use CSS Grid to lay out the boxes */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Responsive columns */
+  gap: 20px; /* Space between boxes */
+  margin: 40px auto; /* Vertical spacing and center alignment */
+  padding: 0 20px; /* Horizontal padding */
+}
+
+/* Individual social media box */
+.social-box {
+  background: #fff; /* White background */
+  border-radius: 16px; /* Rounded corners */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  padding: 20px; /* Inner spacing */
+  text-align: center; /* Center-align text and logo */
+  transition: transform 0.2s ease; /* Smooth hover animation */
+}
+
+/* Hover effect to slightly lift the box */
+.social-box:hover {
+  transform: translateY(-5px); /* Move up when hovered */
+}
+
+/* Social media logo styling */
+.social-logo {
+  width: 80px; /* Fixed width */
+  height: 80px; /* Fixed height */
+  object-fit: cover; /* Keep image aspect ratio */
+  border-radius: 50%; /* Make the image circular */
+  margin-bottom: 15px; /* Space below the logo */
+}
+
+/* Title inside the box (like Facebook, YouTube etc.) */
+.social-box h3 {
+  font-size: 20px; /* Font size for titles */
+  margin-bottom: 10px; /* Space below title */
+  color: #333; /* Dark text color */
+}
+
+/* "Visit" button styling */
+.visit-btn {
+  display: inline-block; /* Make it behave like a button */
+  padding: 8px 16px; /* Inner spacing */
+  background: #007bff; /* Button background (blue) */
+  color: white; /* Button text color */
+  text-decoration: none; /* Remove underline */
+  border-radius: 25px; /* Pill-shaped button */
+  font-size: 14px; /* Button text size */
+  transition: background 0.3s ease; /* Smooth background change on hover */
+}
+
+/* Hover effect for "Visit" button */
+.visit-btn:hover {
+  background: #0056b3; /* Darker blue when hovered */
+}

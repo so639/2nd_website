@@ -1,0 +1,58 @@
+.search-area {
+  position: absolute;
+  top: 1rem;
+  left:85%;
+  z-index: 999;
+}
+
+/* Search button stays in normal flow */
+#search-btn {
+  background-color: #ff6f61;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s;
+  position: relative; /* relative so input can align to it */
+  z-index: 2;
+}
+
+/* Input appears on the left of the button, without shifting it */
+#search-input {
+  position: absolute;
+  top: 50%;
+  left: -180px; /* Adjust based on your input width */
+  transform: translateY(-50%);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  display: none;
+  width: 160px;
+  background-color: white;
+  z-index: 1;
+}
+
+
+#search-results {
+  position: absolute;
+  top: 110%; /* Slightly below the input */
+  left: 0; /* Align with the left of input */
+  width: 100%; /* Same width as .search-area */
+  
+  background: white;
+  border-radius: 10px;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  display: none; /* You can toggle this with JS */
+  z-index: 10;
+  overflow: hidden;
+  word-wrap: break-word;
+}
